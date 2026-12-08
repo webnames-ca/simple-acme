@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -47,7 +48,8 @@ class WebnamesClient
         host = System.Net.WebUtility.UrlEncode(host);
         value = System.Net.WebUtility.UrlEncode(value);
 
-        await _httpClient.PostAsync($"{_baseURL}/domains/{domainName}/add-txt-record?hostName={host}&txt={value}&ttl={ttl}", null);
+        var response = await _httpClient.PostAsync($"{_baseURL}/domains/{domainName}/add-txt-record?hostName={host}&txt={value}&ttl={ttl}", null);
+        response.EnsureSuccessStatusCode();
     }
 
     /// <summary>
